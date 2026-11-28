@@ -1,0 +1,247 @@
+/* The Kitchen Table Ledger — warm paper, ink, one calm money-green.
+   Serif for headings, system sans for the rest. No gradients, no glass,
+   no external fonts. Ledger tables with ruled lines, not cards. */
+
+:root {
+  --paper: #f7f2e7;
+  --paper-soft: #fdfaf3;
+  --ink: #22301f;
+  --ink-soft: #4c564a;
+  --line: #c9bfa9;
+  --line-strong: #8d8271;
+  --green: #1f6b4a;
+  --green-soft: #dceadf;
+  --amber: #a06a1b;
+  --red: #9c2b1e;
+  --focus: #14532d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .brand {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+h1 { font-size: 2.1rem; margin: 0 0 0.6rem; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 0.6rem; border-top: 2px solid var(--line-strong); padding-top: 0.9rem; }
+h3 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+
+p { margin: 0 0 0.9rem; }
+.lede { font-size: 1.12rem; max-width: 62ch; }
+a { color: var(--green); }
+a:hover { color: #143d2c; }
+
+.masthead {
+  background: var(--paper-soft);
+  border-bottom: 3px double var(--line-strong);
+  padding: 1.4rem 1.2rem 0.9rem;
+}
+.brand { font-size: 1.7rem; margin: 0; font-weight: 700; }
+.brand a { color: var(--ink); text-decoration: none; }
+.tagline { color: var(--ink-soft); margin: 0.15rem 0 0.9rem; font-style: italic; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  max-width: 1100px;
+}
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.3rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  font-size: 0.98rem;
+}
+nav a:hover { color: var(--green); border-bottom-color: var(--green); }
+nav a.active { color: var(--green); border-bottom-color: var(--green); font-weight: 700; }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.6rem 1.2rem 2.5rem;
+}
+
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.2rem 1.2rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* ---- ledger tables ---- */
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: var(--paper-soft);
+  font-variant-numeric: tabular-nums;
+}
+.ledger th, .ledger td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.ledger thead th {
+  border-bottom: 2px solid var(--line-strong);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.ledger tfoot th, .ledger tfoot td {
+  border-top: 2px solid var(--line-strong);
+  border-bottom: none;
+  font-weight: 700;
+}
+.ledger .num { text-align: right; white-space: nowrap; }
+.ledger .kind { color: var(--ink-soft); font-size: 0.9rem; }
+.ledger .note { color: var(--ink-soft); font-size: 0.88rem; }
+.ledger.wide { font-size: 0.95rem; }
+
+/* ---- inputs, buttons ---- */
+
+input[type="number"], input[type="text"], select {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+}
+input[type="number"] { width: 7.5rem; text-align: right; }
+input[type="text"] { width: 11rem; }
+input:focus, select:focus, button:focus, a:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+button {
+  font: inherit;
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+button:hover { background: #17573c; }
+button:active { transform: scale(0.96); }
+button:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.row-del {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid var(--red);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.9rem;
+}
+.row-del:hover { background: #f6e3e0; }
+.row-fixed { color: var(--ink-soft); font-size: 0.85rem; }
+
+.income-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  margin: 1rem 0;
+}
+.income-row label { font-weight: 700; font-size: 1.05rem; }
+.income-note { color: var(--ink-soft); font-size: 0.92rem; }
+
+.add-row, .presets, .debt-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.7rem;
+  margin: 1rem 0;
+}
+.add-row label { font-weight: 700; }
+.presets span { font-weight: 700; margin-right: 0.2rem; }
+.presets button, .debt-actions button { background: var(--paper-soft); color: var(--green); }
+.presets button:hover, .debt-actions button:hover { background: var(--green-soft); }
+
+.leftover-note { font-weight: 700; font-size: 1.05rem; }
+.summary { font-weight: 700; font-size: 1.1rem; margin: 0.2rem 0 0.4rem; font-variant-numeric: tabular-nums; }
+.fine, .source, .bars-note { color: var(--ink-soft); font-size: 0.92rem; }
+
+/* ---- bars ---- */
+
+.bars { margin: 1.4rem 0; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 11rem;
+  gap: 0.7rem;
+  align-items: center;
+  margin: 0.45rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.bar-label { font-weight: 600; }
+.bar-track {
+  display: block;
+  height: 1.15rem;
+  background: #e7dfcd;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; background: var(--ink); }
+.bar-fill.bar--green { background: var(--green); }
+.bar-fill.bar--amber { background: var(--amber); }
+.bar-value { text-align: right; font-size: 0.95rem; }
+
+/* ---- results ---- */
+
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.result-card {
+  background: var(--paper-soft);
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--green);
+  padding: 1rem 1.1rem;
+}
+.result-card .big { font-size: 1.35rem; font-weight: 700; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+.result-card .order { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
+.verdict { font-weight: 700; font-size: 1.08rem; }
+.warn { color: var(--red); font-weight: 700; }
+
+.next ul, .sources { padding-left: 1.2rem; }
+.next li, section li { margin-bottom: 0.35rem; }
+
+/* ---- phone ---- */
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.65rem; }
+  .brand { font-size: 1.4rem; }
+  nav a { font-size: 0.92rem; }
+  .bar-row { grid-template-columns: 6.5rem 1fr 7rem; gap: 0.5rem; }
+  .bar-label { font-size: 0.92rem; }
+  .bar-value { font-size: 0.88rem; }
+  .results { grid-template-columns: 1fr; }
+  input[type="number"] { width: 6.5rem; }
+  input[type="text"] { width: 9rem; }
+  .ledger { display: block; overflow-x: auto; }
+  .ledger.wide { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}
